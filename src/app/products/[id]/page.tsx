@@ -65,10 +65,11 @@ export default async function ProductDetailPage({ params }: Props) {
         </div>
 
         <div
+          className="product-detail-layout"
           style={{
             display: "grid",
-            gridTemplateColumns: "1.2fr 1fr",
-            gap: "var(--space-12)",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
+            gap: "clamp(1.5rem, 4vw, 3rem)",
             alignItems: "start",
           }}
         >

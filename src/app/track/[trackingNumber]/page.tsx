@@ -288,7 +288,7 @@ export default function TrackingDetailPage({
           </div>
 
         {/* Live Metrics Grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
             <div
               style={{
@@ -364,7 +364,7 @@ export default function TrackingDetailPage({
       </div>
 
       {/* Progress Timeline Stepper */}
-      <div className="card" style={{ marginBottom: "2rem", padding: "2rem" }}>
+      <div className="card" style={{ marginBottom: "2rem", padding: "clamp(1.25rem, 3vw, 2rem)" }}>
         <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "1.5rem" }}>
           Shipment Progress Timeline
         </h3>
@@ -426,7 +426,7 @@ export default function TrackingDetailPage({
       </div>
 
       {/* Two Column Layout: Detailed Spec & History Log */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "2rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "1.5rem" }}>
         {/* Shipment History Logs */}
         <div className="card">
           <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "1.5rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>

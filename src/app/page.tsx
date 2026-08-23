@@ -50,12 +50,12 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "4rem", paddingBottom: "3rem" }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "3rem", paddingBottom: "3rem", overflowX: "hidden" }}>
       {/* ── BACKGROUND VIDEO & PHOTO LOOPER ── */}
       <HeroVideoBackground />
 
       {/* ── HERO SECTION ── */}
-      <section style={{ position: "relative", padding: "5rem 1.5rem 6rem", minHeight: "80vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <section style={{ position: "relative", padding: "3rem 1rem 4rem", minHeight: "70vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div className="container" style={{ textAlign: "center" }}>
           <div
             style={{
@@ -99,13 +99,14 @@ export default function HomePage() {
 
           <p
             style={{
-              fontSize: "1.25rem",
+              fontSize: "clamp(0.95rem, 3vw, 1.25rem)",
               color: "rgba(241, 245, 249, 0.92)",
               maxWidth: "680px",
-              margin: "0 auto 2.5rem",
+              margin: "0 auto 2rem",
               textShadow: "0 2px 8px rgba(0, 0, 0, 0.7)",
               fontWeight: 400,
               lineHeight: 1.6,
+              padding: "0 0.25rem",
             }}
           >
             Track your shipment in real time. Experience transparent logistics, instant status alerts, and guaranteed speed with QuickConsign.
@@ -147,28 +148,29 @@ export default function HomePage() {
               style={{
                 display: "flex",
                 justifyContent: "center",
-                gap: "1.5rem",
+                gap: "0.5rem",
                 marginTop: "1rem",
-                fontSize: "0.85rem",
+                fontSize: "0.8rem",
                 color: "rgba(226, 232, 240, 0.8)",
+                flexWrap: "wrap",
               }}
             >
               <span>Try sample numbers:</span>
               <button
                 onClick={() => setTrackingNumber("QC-84920194")}
-                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600 }}
+                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600, fontSize: "0.8rem" }}
               >
                 QC-84920194
               </button>
               <button
                 onClick={() => setTrackingNumber("QC-71029482")}
-                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600 }}
+                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600, fontSize: "0.8rem" }}
               >
                 QC-71029482
               </button>
               <button
                 onClick={() => setTrackingNumber("QC-39481029")}
-                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600 }}
+                style={{ background: "none", border: "none", color: "#38BDF8", cursor: "pointer", fontWeight: 600, fontSize: "0.8rem" }}
               >
                 QC-39481029
               </button>
@@ -222,7 +224,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.75rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: "1.25rem" }}>
           {/* Card 1: Warehouse & Automated Consignment */}
           <div className="card card-hover" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
             <div style={{ position: "relative", height: "170px", width: "100%", overflow: "hidden", backgroundColor: "#0F172A" }}>
@@ -385,7 +387,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1.5rem" }}>
             <div style={{ display: "flex", gap: "1.25rem" }}>
               <div style={{ color: "var(--accent)", flexShrink: 0 }}>
                 <Globe size={32} />
@@ -452,11 +454,11 @@ export default function HomePage() {
           style={{
             background: "linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)",
             color: "white",
-            padding: "3.5rem 2rem",
+            padding: "clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem)",
             borderRadius: "var(--radius-xl)",
           }}
         >
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2.5rem", alignItems: "center" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "2rem", alignItems: "center" }}>
             <div>
               <div
                 style={{
@@ -480,18 +482,18 @@ export default function HomePage() {
               <p style={{ color: "#94A3B8", fontSize: "1.05rem", lineHeight: 1.6, marginBottom: "1.5rem" }}>
                 With over 450 sorting centers and a global network of express couriers, QuickConsign delivers seamlessly across 180+ countries and thousands of domestic routes.
               </p>
-              <div style={{ display: "flex", gap: "2rem" }}>
+              <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap" }}>
                 <div>
-                  <div style={{ fontSize: "2.25rem", fontWeight: 800, color: "#38BDF8" }}>180+</div>
-                  <div style={{ fontSize: "0.875rem", color: "#CBD5E1" }}>Countries Covered</div>
+                  <div style={{ fontSize: "clamp(1.5rem, 5vw, 2.25rem)", fontWeight: 800, color: "#38BDF8" }}>180+</div>
+                  <div style={{ fontSize: "0.8rem", color: "#CBD5E1" }}>Countries Covered</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "2.25rem", fontWeight: 800, color: "#38BDF8" }}>500K+</div>
-                  <div style={{ fontSize: "0.875rem", color: "#CBD5E1" }}>Parcels Delivered</div>
+                  <div style={{ fontSize: "clamp(1.5rem, 5vw, 2.25rem)", fontWeight: 800, color: "#38BDF8" }}>500K+</div>
+                  <div style={{ fontSize: "0.8rem", color: "#CBD5E1" }}>Parcels Delivered</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: "2.25rem", fontWeight: 800, color: "#38BDF8" }}>99.9%</div>
-                  <div style={{ fontSize: "0.875rem", color: "#CBD5E1" }}>Accuracy Rate</div>
+                  <div style={{ fontSize: "clamp(1.5rem, 5vw, 2.25rem)", fontWeight: 800, color: "#38BDF8" }}>99.9%</div>
+                  <div style={{ fontSize: "0.8rem", color: "#CBD5E1" }}>Accuracy Rate</div>
                 </div>
               </div>
             </div>
@@ -534,7 +536,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.75rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1.25rem" }}>
           <div className="card">
             <p style={{ color: "var(--text-secondary)", fontStyle: "italic", marginBottom: "1.25rem" }}>
               &quot;QuickConsign has transformed our e-commerce dispatch! The live tracking numbers and real-time customer alerts cut down delivery inquiries by 80%.&quot;
@@ -681,7 +683,7 @@ export default function HomePage() {
 
       {/* ── CONTACT US SECTION ── */}
       <section id="contact" className="container" style={{ maxWidth: "960px" }}>
-        <div className="card" style={{ padding: "3rem 2rem" }}>
+        <div className="card" style={{ padding: "clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem)" }}>
           <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
             <h2 className="heading-lg" style={{ marginBottom: "0.5rem" }}>
               Get in Touch with Our Team
@@ -691,7 +693,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(250px, 100%), 1fr))", gap: "1.5rem" }}>
             <div>
               <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "1.25rem" }}>
                 Support Contacts

@@ -608,7 +608,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Sender & Receiver Info */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1rem" }}>
                 <div>
                   <h4 style={{ fontWeight: 700, fontSize: "0.95rem", marginBottom: "0.75rem", color: "var(--primary)" }}>
                     Sender Information
@@ -643,7 +643,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Addresses */}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "1rem" }}>
                 <div>
                   <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                     Pickup Address *
@@ -659,7 +659,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Parcel Specification */}
-              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: "1rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))", gap: "1rem" }}>
                 <div>
                   <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, marginBottom: "0.35rem" }}>
                     Parcel Description *

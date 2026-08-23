@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Truck, Navigation, ShieldCheck, Zap, Maximize2, X, Compass, PackageCheck, Building2, Cpu } from "lucide-react";
+import { Truck, Navigation, ShieldCheck, Zap, Compass, PackageCheck, Building2, Cpu } from "lucide-react";
 import { LOCAL_CITY_VAN_PATH, LOCAL_HEAVY_TRUCK_PATH, LOCAL_WAREHOUSE_PHOTO_PATH } from "./showcasePhotos";
 
 interface ShowcaseItem {
@@ -17,7 +17,6 @@ interface ShowcaseItem {
 
 export function LogisticsShowcase() {
   const [activeTab, setActiveTab] = useState<"all" | "city" | "freight" | "warehouse">("all");
-  const [selectedPhoto, setSelectedPhoto] = useState<ShowcaseItem | null>(null);
 
   const showcaseItems: ShowcaseItem[] = [
     {
@@ -228,10 +227,8 @@ export function LogisticsShowcase() {
                 height: "270px",
                 width: "100%",
                 overflow: "hidden",
-                cursor: "pointer",
                 backgroundColor: "#0F172A",
               }}
-              onClick={() => setSelectedPhoto(item)}
             >
               <img
                 src={item.imageSrc}
@@ -294,34 +291,6 @@ export function LogisticsShowcase() {
                   </span>
                 ))}
               </div>
-
-              {/* Expand Lightbox Button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSelectedPhoto(item);
-                }}
-                style={{
-                  position: "absolute",
-                  bottom: "1rem",
-                  right: "1rem",
-                  backgroundColor: "rgba(15, 23, 42, 0.85)",
-                  backdropFilter: "blur(10px)",
-                  border: "1px solid rgba(255, 255, 255, 0.25)",
-                  color: "#FFFFFF",
-                  borderRadius: "9999px",
-                  padding: "0.45rem 0.8rem",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.35rem",
-                  zIndex: 2,
-                }}
-              >
-                <Maximize2 size={13} style={{ color: "#38BDF8" }} /> Expand Photo
-              </button>
             </div>
 
             {/* Content Details & Stats */}
@@ -370,107 +339,6 @@ export function LogisticsShowcase() {
           </div>
         ))}
       </div>
-
-      {/* ── LIGHTBOX MODAL FOR FULL-SCREEN VIEW ── */}
-      {selectedPhoto && (
-        <div
-          onClick={() => setSelectedPhoto(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9999,
-            backgroundColor: "rgba(11, 17, 32, 0.92)",
-            backdropFilter: "blur(20px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "2rem",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: "relative",
-              maxWidth: "1000px",
-              width: "100%",
-              backgroundColor: "rgba(15, 23, 42, 0.95)",
-              border: "1px solid rgba(255, 255, 255, 0.2)",
-              borderRadius: "1.5rem",
-              overflow: "hidden",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8)",
-            }}
-          >
-            {/* Close Button */}
-            <button
-              onClick={() => setSelectedPhoto(null)}
-              style={{
-                position: "absolute",
-                top: "1rem",
-                right: "1rem",
-                backgroundColor: "rgba(15, 23, 42, 0.8)",
-                border: "1px solid rgba(255, 255, 255, 0.2)",
-                color: "#FFFFFF",
-                borderRadius: "9999px",
-                width: "2.25rem",
-                height: "2.25rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                zIndex: 10,
-              }}
-            >
-              <X size={18} />
-            </button>
-
-            {/* High Res Expanded Image */}
-            <div style={{ height: "480px", width: "100%", overflow: "hidden", backgroundColor: "#000000" }}>
-              <img
-                src={selectedPhoto.imageSrc}
-                alt={selectedPhoto.title}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            </div>
-
-            {/* Modal Detail Info */}
-            <div style={{ padding: "1.75rem", color: "#F8FAFC" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
-                <div>
-                  <span style={{ fontSize: "0.85rem", fontWeight: 700, color: "#38BDF8" }}>
-                    {selectedPhoto.subtitle}
-                  </span>
-                  <h3 className="heading-md" style={{ color: "#FFFFFF", marginTop: "0.2rem" }}>
-                    {selectedPhoto.title}
-                  </h3>
-                </div>
-                <div style={{ display: "flex", gap: "0.5rem" }}>
-                  {selectedPhoto.badges.map((badge, bIdx) => (
-                    <span
-                      key={bIdx}
-                      style={{
-                        fontSize: "0.75rem",
-                        color: badge.color,
-                        backgroundColor: "rgba(30, 41, 59, 0.8)",
-                        padding: "0.3rem 0.75rem",
-                        borderRadius: "9999px",
-                        border: `1px solid ${badge.color}40`,
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.3rem",
-                      }}
-                    >
-                      {badge.icon} {badge.text}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <p style={{ color: "#CBD5E1", fontSize: "0.95rem", lineHeight: 1.6, marginTop: "1rem" }}>
-                {selectedPhoto.description}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
